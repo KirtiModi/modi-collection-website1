@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ModiCollection</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap');
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: linear-gradient(135deg, #5febcf 0%, #5baa88 100%);
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+  }
+  .container {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    padding: 2rem 3rem;
+    width: 320px;
+  }
+  h2 {
+    margin-bottom: 1rem;
+    text-align: center;
+    color: #088178;
+  }
+  form {
+    display: none;
+    flex-direction: column;
+  }
+  form.active {
+    display: flex;
+  }
+  label {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+  }
+  input[type="email"],
+  input[type="password"],
+  input[type="text"] {
+    padding: 0.5rem 0.75rem;
+    margin-bottom: 1rem;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+  }
+  input[type="email"]:focus,
+  input[type="password"]:focus,
+  input[type="text"]:focus {
+    outline: none;
+    border-color: #088178;
+  }
+  button.submit-btn {
+    background-color: #088178;
+    border: none;
+    color: white;
+    padding: 0.75rem;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-size: 1rem;
+  }
+  button.submit-btn:hover {
+    background-color: #088178;
+  }
+  .toggle-buttons {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+    gap: 1rem;
+  }
+  .toggle-buttons button {
+    padding: 0.5rem 1.5rem;
+    border: 2px solid #088178;
+    background: transparent;
+    color: #088178;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+  }
+  .toggle-buttons button.active,
+  .toggle-buttons button:hover {
+    background-color: #088178;
+    color: white;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <div class="toggle-buttons">
+      <button id="SignInButton" class="active" type="button">Sign In</button>
+      <button id="SignUpButton" type="button">Sign Up</button>
+    </div>
+    <form method="post" action="register.php"  id="SignIn" class="active" autocomplete="off">
+      <h2>Sign In</h2>
+      <label for="signin-email">Email</label>
+      <input type="email" id="signin-email" required placeholder="you@example.com" />
+      <label for="signin-password">Password</label>
+      <input type="password" id="signin-password" required placeholder="Enter password" />
+      <button type="submit" class="submit-btn">Sign In<a href="modi collection.html"></a></button>
+    </form>
+    <form method="post" action="register.php" id="SignUp" autocomplete="off">
+      <h2>Sign Up</h2>
+      <label for="signup-name">Full Name</label>
+      <input type="text" id="signup-name" required placeholder="Your full name" />
+      <label for="signup-email">Email</label>
+      <input type="email" id="signup-email" required placeholder="you@example.com" />
+      <label for="signup-password">Password</label>
+      <input type="password" id="signup-password" required placeholder="Create password" />
+      <button type="submit" class="submit-btn">Sign Up</button>
+    </form>
+  </div>
+<script>
+  const SignUpButton = document.getElementById('SignUpButton');
+  const SignInButton = document.getElementById('SignInButton');
+  const SignInForm = document.getElementById('SignIn');
+  const SignUpForm = document.getElementById('SignUp');
+
+  SignUpButton.addEventListener('click', () => {
+    SignInForm.classList.remove('active');
+    SignUpForm.classList.add('active');
+    SignUpButton.classList.add('active');
+    SignInButton.classList.remove('active');
+  });
+
+  SignInButton.addEventListener('click', () => {
+    SignInForm.classList.add('active');
+    SignUpForm.classList.remove('active');
+    SignInButton.classList.add('active');
+    SignUpButton.classList.remove('active');
+  });
+</script>
+</body>
+</html>
+
